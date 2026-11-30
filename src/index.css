@@ -109,13 +109,18 @@ button {
   border-radius: var(--radius-card);
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, calc(0.085 * var(--glass-alpha))),
-    rgba(255, 255, 255, calc(0.025 * var(--glass-alpha))) 46%,
-    rgba(255, 255, 255, calc(0.05 * var(--glass-alpha)))
+    rgba(255, 255, 255, calc(0.095 * var(--glass-alpha))),
+    rgba(255, 255, 255, calc(0.03 * var(--glass-alpha))) 46%,
+    rgba(255, 255, 255, calc(0.055 * var(--glass-alpha)))
   );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), var(--shadow);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), var(--shadow);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
   backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.glass:hover {
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .glass::before {
@@ -300,9 +305,9 @@ button {
   height: 64px;
   padding: 0 32px;
   border-bottom: 1px solid var(--hairline);
-  background: rgba(0, 0, 0, 0.48);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  background: rgba(0, 0, 0, 0.56);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
 }
 
 .topbar-title {
@@ -377,15 +382,17 @@ button {
   padding: 0 16px;
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: var(--radius-control);
-  background: var(--accent);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 55%), var(--accent);
   color: var(--on-accent);
   font-size: 12px;
   font-weight: 500;
-  transition: filter 140ms var(--ease), transform 140ms var(--ease);
+  box-shadow: 0 10px 24px -14px rgba(var(--accent-rgb), 0.9);
+  transition: filter 140ms var(--ease), transform 140ms var(--ease), box-shadow 160ms var(--ease);
 }
 
 .primary-btn:hover {
   filter: brightness(1.06);
+  box-shadow: 0 14px 28px -14px rgba(var(--accent-rgb), 0.95);
 }
 
 .primary-btn:active {
@@ -710,6 +717,13 @@ button {
   flex-direction: column;
   gap: 16px;
   padding: 20px;
+  transition: transform 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+
+.habit-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(var(--habit-rgb, var(--accent-rgb)), 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 28px 56px -42px rgba(0, 0, 0, 0.95);
 }
 
 .habit-top {

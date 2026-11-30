@@ -33,19 +33,30 @@ function writeClient(entries: LogEntry[]): void {
   }
 }
 
+function sanitizeLogMessage(message: string): string {
+  return message
+    .replace(/(Bearer\s+)[A-Za-z0-9._~+/=-]+/gi, "$1[redacted]")
+    .replace(/([?&](?:token|key|secret|password|auth)=)[^&\s]+/gi, "$1[redacted]")
+    .replace(/((?:password|secret|token|api[_-]?key)\s*[:=]\s*)([^\s,;]+)/gi, "$1[redacted]")
+    .slice(0, 8000);
+}
+
 export function logEvent(
   level: "error" | "warn" | "info",
   source: string,
   message: string,
 ): void {
+  const safeMessage = sanitizeLogMessage(message);
   const entry: LogEntry = {
     time: new Date().toISOString(),
     level,
     source,
-    message: message.slice(0, 8000),
+    message: safeMessage,
   };
   writeClient([...readClient(), entry]);
-  if (isTauri) void api.appendLog(level, `[${source}] ${message}`).catch(() => undefined);
+  if (isTauri) {
+    void api.appendLog(level, `[${source}] ${safeMessage}`).catch(() => undefined);
+  }
 }
 
 export function reportCrash(error: unknown, source = "frontend"): void {
